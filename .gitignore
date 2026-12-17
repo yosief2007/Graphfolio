@@ -1,0 +1,31 @@
+(base) yosieftekleghiorghis@ip-10-150-72-159 Graphfolio % 
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
+
+# Private environment variables
+.env
+.env.*
+
+# Downloaded financial data
+data/raw/
+data/market/
+data/processed/
+
+zsh: command not found: #
+zsh: no such file or directory: .venv/
+zsh: command not found: #
+zsh: no such file or directory: __pycache__/
+zsh: no matches found: *.pyc
+(base) yosieftekleghiorghis@ip-10-150-72-159 Graphfolio % 
