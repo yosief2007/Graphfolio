@@ -7,7 +7,7 @@ Graph-Based Portfolio Construction Using Network Science
 
 I want to see whether financial networks can help build better stock portfolios.
 
-I'll study 60+ stocks across six sectors.
+I'll study 220 stocks across 11 sectors.
 
 The project compares three strategies:
 - Equal-weight investing
