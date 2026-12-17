@@ -29,3 +29,6 @@ zsh: command not found: #
 zsh: no such file or directory: __pycache__/
 zsh: no matches found: *.pyc
 (base) yosieftekleghiorghis@ip-10-150-72-159 Graphfolio % 
+
+# Generated Python package metadata
+*.egg-info/

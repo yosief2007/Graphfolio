@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphfolio"
+version = "0.1.0"
+description = "Graph-based portfolio research using network science"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "networkx",
+    "scikit-learn",
+    "matplotlib",
+    "yfinance"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ipykernel"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
