@@ -9,6 +9,11 @@ from graphfolio.strategies import (
     inverse_strength_weight,
 )
 
+from graphfolio.strategies import (
+    equal_weight,
+    inverse_strength_weight,
+    equal_cluster_weight,
+)
 
 def test_equal_weight():
     """Three stocks should each receive one-third."""
@@ -80,3 +85,33 @@ def test_inverse_strength_rejects_missing_values():
 
     with pytest.raises(ValueError):
         inverse_strength_weight(strength)
+
+
+def test_equal_cluster_weight():
+    """Each cluster should receive half the portfolio."""
+
+    clusters = pd.Series({
+        "A": 1,
+        "B": 1,
+        "C": 2,
+        "D": 2,
+        "E": 2,
+    })
+
+    weights = equal_cluster_weight(clusters)
+
+    # Cluster 1 has two stocks.
+    assert weights["A"] == pytest.approx(0.25)
+    assert weights["B"] == pytest.approx(0.25)
+
+    # Cluster 2 has three stocks.
+    assert weights["C"] == pytest.approx(1 / 6)
+    assert weights["D"] == pytest.approx(1 / 6)
+    assert weights["E"] == pytest.approx(1 / 6)
+
+    # Each cluster receives 50%.
+    assert weights[clusters == 1].sum() == pytest.approx(0.5)
+    assert weights[clusters == 2].sum() == pytest.approx(0.5)
+
+    # The entire portfolio receives 100%.
+    assert weights.sum() == pytest.approx(1.0)
